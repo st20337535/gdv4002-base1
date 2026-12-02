@@ -1,5 +1,6 @@
 #include "Engine.h"
 #include "Keys.h"
+#include "Player.h"
 #include <bitset>
 
 // Function prototypes
@@ -27,14 +28,17 @@ int main(void) {
 	// Setup game scene objects here
 	//
 
-	GameObject2D* player = addObject(
-		"Player",
+	GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png", TextureProperties::NearestFilterTexture());
+
+	Player* mainPlayer = new Player(
 		glm::vec2(0.0f, 0.0f),
-		glm::radians(0.0f),
+		0.0f,
 		glm::vec2(1.0f, 1.0f),
-		"Resources\\Textures\\player1_ship.png",
-		TextureProperties::NearestFilterTexture()
+		playerTexture,
+		1.0f
 	);
+
+	addObject("player", mainPlayer);
 	
 	//
 	// Set callback functions
