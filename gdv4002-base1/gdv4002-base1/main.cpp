@@ -2,7 +2,7 @@
 
 
 // Function prototypes
-
+void handleUpdate(GLFWwindow*, double);
 
 // Global Variables
 
@@ -35,7 +35,7 @@ int main(void) {
 	//
 	// Set callback functions
 	//
-	
+	setUpdateFunction(handleUpdate);
 
 	// Enter main loop - this handles update and render calls
 	engineMainLoop();
@@ -45,4 +45,8 @@ int main(void) {
 
 	// return success :)
 	return 0;
+}
+
+void handleUpdate(GLFWwindow* window, double tDelta) {
+	
 }
