@@ -9,22 +9,37 @@ Player::Player(
 	float initOrientation,
 	glm::vec2 initSize,
 	GLuint initTextureID,
-	float initialPlayerSpeed
+	float mass
 ) : GameObject2D(initPosition, initOrientation, initSize, initTextureID) {
-	this->playerSpeed = initialPlayerSpeed;
+	this->mass = mass;
+	this->velocity = glm::vec2(0.0f, 0.0f);
 }
 
 void Player::update(double tDelta) {
+	const float thrust = 2.0f;
+	
+	glm::vec2 F = glm::vec2(0.0f, 0.0f);
+
+	// accumulate forces
 	if (keys.test(Key::W)) {
-		this->position.y += this->playerSpeed * (float)tDelta;
+		F += glm::vec2(0.0f, thrust);
 	}
 	if (keys.test(Key::S)) {
-		this->position.y -= this->playerSpeed * (float)tDelta;
+		F += glm::vec2(0.0f, -thrust);
 	}
 	if (keys.test(Key::A)) {
-		this->position.x -= this->playerSpeed * (float)tDelta;
+		F += glm::vec2(-thrust, 0.0f);
 	}
 	if (keys.test(Key::D)) {
-		this->position.x += this->playerSpeed * (float)tDelta;
+		F += glm::vec2(thrust, 0.0f);
 	}
+
+	// calculate acceleration
+	glm::vec2 a = F * (1.0f / this->mass);
+
+	// integrate to get new velocity
+	this->velocity += a * (float)tDelta;
+
+	// integrate to get new position
+	this->position += this->velocity * (float)tDelta;
 }
