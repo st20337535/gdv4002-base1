@@ -1,11 +1,15 @@
 #include "Engine.h"
-
+#include "Keys.h"
+#include <bitset>
 
 // Function prototypes
+
 void handleUpdate(GLFWwindow*, double);
+void handleKeyboard(GLFWwindow*, int, int, int, int);
 
 // Global Variables
 
+std::bitset<5> keys { 0x0 };
 
 int main(void) {
 
@@ -36,6 +40,7 @@ int main(void) {
 	// Set callback functions
 	//
 	setUpdateFunction(handleUpdate);
+	setKeyboardHandler(handleKeyboard);
 
 	// Enter main loop - this handles update and render calls
 	engineMainLoop();
@@ -49,4 +54,31 @@ int main(void) {
 
 void handleUpdate(GLFWwindow* window, double tDelta) {
 	
+}
+
+void handleKeyboard(GLFWwindow* window, int key, int scancode, int action, int mods) {
+	bool isPressed = action == GLFW_PRESS;
+	bool isKeyAction = isPressed || action == GLFW_RELEASE;
+	if (!isKeyAction) return;
+
+	switch (key) {
+		case GLFW_KEY_ESCAPE:
+			glfwSetWindowShouldClose(window, true);
+			break;
+		case GLFW_KEY_W:
+			keys[Key::W] = isPressed;
+			break;
+		case GLFW_KEY_S:
+			keys[Key::S] = isPressed;
+			break;
+		case GLFW_KEY_A:
+			keys[Key::A] = isPressed;
+			break;
+		case GLFW_KEY_D:
+			keys[Key::D] = isPressed;
+			break;
+		case GLFW_KEY_SPACE:
+			keys[Key::SPACE] = isPressed;
+			break;
+	}
 }
