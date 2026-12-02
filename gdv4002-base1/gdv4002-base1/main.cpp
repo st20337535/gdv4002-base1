@@ -57,7 +57,8 @@ int main(void) {
 }
 
 void handleUpdate(GLFWwindow* window, double tDelta) {
-	
+	GameObject2D* player = getObject("player");
+	player->update(tDelta);
 }
 
 void handleKeyboard(GLFWwindow* window, int key, int scancode, int action, int mods) {
