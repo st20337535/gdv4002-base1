@@ -1,4 +1,5 @@
-﻿#include "Player.h"
+﻿#include "Engine.h"
+#include "Player.h"
 #include "Keys.h"
 #include <bitset>
 
@@ -46,7 +47,7 @@ void Player::update(double tDelta) {
 	float x = cosf(this->orientation) * v; // adjacent
 	float y = sinf(this->orientation) * v; // opposite
 	this->velocity += glm::vec2(x, y) * (float)tDelta;
-	printf("%f (%f, %f)\n", v, x, y);
+	printf("%f (%f,%f) (%f,%f)\n", v, x, y, this->position.x, this->position.y);
 
 	// integrate to get new position
 	this->position += this->velocity * (float)tDelta;
@@ -54,4 +55,22 @@ void Player::update(double tDelta) {
 	// interpolate velocity to zero
 	// TODO: calculate deceleration based on mass?
 	this->velocity += (glm::vec2(0.0f, 0.0f) - this->velocity) * (float)tDelta;
+
+	// wrap the player's position on screen
+
+	float planeWidth = getViewplaneWidth() * 1.2f;
+	float planeHeight = getViewplaneHeight() * 1.2f;
+
+	float xBound = planeWidth / 2.0f;
+	float yBound = planeHeight / 2.0f;
+
+	if (this->position.x <= -xBound)
+		this->position.x += planeWidth;
+	else if (this->position.x >= xBound)
+		this->position.x -= planeWidth;
+
+	if (this->position.y <= -yBound)
+		this->position.y += planeHeight;
+	else if (this->position.y >= yBound)
+		this->position.y -= planeHeight;
 }
