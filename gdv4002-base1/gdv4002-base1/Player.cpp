@@ -36,8 +36,8 @@ void Player::update(double tDelta) {
 	}
 
 	// movement vector can be represented as a triangle where the hypotenuse is the magnitude
-	// given the hypotenuse (magnitude), we can calculate the adjacent (x) and opposite (y) at other angles
-	// theta = asin o/h = acos a/h
+	// given the hypotenuse (magnitude), we can find the length of the adjacent (x) and opposite (y) at a given angle
+	// theta = acos a/h = asin o/h
 
 	// calculate acceleration (magnitude of movement vector)
 	float v = force * (1.0f / this->mass); // hypotenuse
