@@ -30,10 +30,10 @@ void Player::update(double tDelta) {
 		force -= thrust;
 	}
 	if (keys.test(Key::A)) {
-		this->orientation += 1.0f * tDelta;
+		this->orientation += 1.0f * (float)tDelta;
 	}
 	if (keys.test(Key::D)) {
-		this->orientation -= 1.0f * tDelta;
+		this->orientation -= 1.0f * (float)tDelta;
 	}
 
 	// movement vector can be represented as a triangle where the hypotenuse is the magnitude
