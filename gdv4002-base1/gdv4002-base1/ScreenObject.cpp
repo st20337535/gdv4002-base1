@@ -9,7 +9,7 @@ ScreenObject::ScreenObject(
 	float mass
 ) : GameObject2D(initPosition, initOrientation, initSize, initTextureID) {
 	this->mass = mass;
-	this->velocity = glm::vec2(0.0f);
+	this->velocity = glm::vec2(0.0f, 0.0f);
 }
 
 void ScreenObject::update(double tDelta) {
@@ -27,14 +27,14 @@ void ScreenObject::update(double tDelta) {
 	float xBound = planeWidth / 2.0f;
 	float yBound = planeHeight / 2.0f;
 
-	if (this->position.x <= -xBound)
+	if (this->position.x < -xBound)
 		this->position.x += planeWidth;
-	else if (this->position.x >= xBound)
+	else if (this->position.x > xBound)
 		this->position.x -= planeWidth;
 
-	if (this->position.y <= -yBound)
+	if (this->position.y < -yBound)
 		this->position.y += planeHeight;
-	else if (this->position.y >= yBound)
+	else if (this->position.y > yBound)
 		this->position.y -= planeHeight;
 }
 

@@ -1,6 +1,7 @@
 #include "Engine.h"
 #include "Keys.h"
 #include "Player.h"
+#include "Asteroid.h"
 #include <bitset>
 
 // Function prototypes
@@ -13,7 +14,6 @@ void handleKeyboard(GLFWwindow*, int, int, int, int);
 std::bitset<5> keys { 0x0 };
 
 int main(void) {
-
 	// Initialise the engine (create window, setup OpenGL backend)
 	int initResult = engineInit("GDV4002", 756, 756);
 
@@ -24,9 +24,14 @@ int main(void) {
 		return initResult; // exit if setup failed
 	}
 
+	// Seed random number generator
+	srand(time(0));
+
 	//
 	// Setup game scene objects here
 	//
+
+	// Create player
 
 	GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png", TextureProperties::NearestFilterTexture());
 
@@ -39,11 +44,16 @@ int main(void) {
 	);
 
 	addObject("player", mainPlayer);
+
+	// Create asteroid
+
+	for (int i = 0; i < 3; i++)
+		spawnAsteroid();
 	
 	//
 	// Set callback functions
 	//
-	setUpdateFunction(handleUpdate);
+	setUpdateFunction(handleUpdate, false);
 	setKeyboardHandler(handleKeyboard);
 
 	// Enter main loop - this handles update and render calls
@@ -57,8 +67,7 @@ int main(void) {
 }
 
 void handleUpdate(GLFWwindow* window, double tDelta) {
-	GameObject2D* player = getObject("player");
-	player->update(tDelta);
+	
 }
 
 void handleKeyboard(GLFWwindow* window, int key, int scancode, int action, int mods) {

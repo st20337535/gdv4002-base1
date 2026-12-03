@@ -49,5 +49,5 @@ void Player::onUpdate(double tDelta) {
 	float x = cosf(this->orientation) * v; // adjacent
 	float y = sinf(this->orientation) * v; // opposite
 	this->velocity += glm::vec2(x, y) * (float)tDelta;
-	printf("%f (%f,%f) (%f,%f)\n", v, x, y, this->position.x, this->position.y);
+	//printf("%f (%f,%f) (%f,%f) %f\n", v, x, y, this->position.x, this->position.y, this->orientation);
 }
