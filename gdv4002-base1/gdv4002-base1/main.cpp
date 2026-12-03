@@ -8,6 +8,7 @@
 
 void handleUpdate(GLFWwindow*, double);
 void handleKeyboard(GLFWwindow*, int, int, int, int);
+void drawImGui(GLFWwindow*);
 
 // Global Variables
 
@@ -55,6 +56,7 @@ int main(void) {
 	//
 	setUpdateFunction(handleUpdate, false);
 	setKeyboardHandler(handleKeyboard);
+	setImGuiFunction(drawImGui);
 
 	// Enter main loop - this handles update and render calls
 	engineMainLoop();
@@ -95,4 +97,18 @@ void handleKeyboard(GLFWwindow* window, int key, int scancode, int action, int m
 			keys[Key::SPACE] = isPressed;
 			break;
 	}
+}
+
+void drawImGui(GLFWwindow* window) {
+	Player* player = (Player*)getObject("player");
+	if (player == nullptr) return;
+
+	ImGui::Spacing();
+
+	ImGui::Text("Angle: %.2f (%.2fdeg)", player->orientation, fmodf(glm::degrees(player->orientation), 360.0f));
+
+	ImGui::Text("Position: (%.3f,%.3f)", player->position.x, player->position.y);
+
+	glm::vec2 velocity = player->getVelocity();
+	ImGui::Text("Velocity: (%.3f,%.3f)", velocity.x, velocity.y);
 }

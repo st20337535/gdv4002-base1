@@ -23,7 +23,7 @@
 typedef void (*RenderFn)(GLFWwindow* window);
 typedef void (*UpdateFn)(GLFWwindow* window, double tDelta);
 typedef void (*ResizeFn)(GLFWwindow* window, float viewplaneWidth, float viewplaneHeight);
-
+typedef void (*ImGuiFn)(GLFWwindow* window);
 
 // Define new type to store collections of game objects
 struct GameObjectCollection {
@@ -85,6 +85,7 @@ void setKeyboardHandler(GLFWkeyfun newKeyboardHandler);
 void setRenderFunction(RenderFn fn); 
 void setUpdateFunction(UpdateFn fn, bool overrideUpdate = true); // if overrideUpdate = true, fn completely replaces the update function in the engine (behaviour of previous version).  If false then fn is called *after* the default update.
 void setResizeFunction(ResizeFn fn);
+void setImGuiFunction(ImGuiFn fn);
 
 //
 // Update / Query engine state

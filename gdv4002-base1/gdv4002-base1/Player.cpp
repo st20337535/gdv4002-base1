@@ -51,3 +51,7 @@ void Player::onUpdate(double tDelta) {
 	this->velocity += glm::vec2(x, y) * (float)tDelta;
 	//printf("%f (%f,%f) (%f,%f) %f\n", v, x, y, this->position.x, this->position.y, this->orientation);
 }
+
+glm::vec2 Player::getVelocity() {
+	return this->velocity;
+}

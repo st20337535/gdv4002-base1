@@ -31,6 +31,7 @@ static glm::vec4 backgroundColour(0.0f, 0.0f, 0.0f, 1.0f);
 static RenderFn overrideRenderFn = nullptr;
 static UpdateFn overrideUpdateFn = nullptr;
 static ResizeFn resizeFn = nullptr;
+static ImGuiFn imGuiFn = nullptr;
 
 static bool __overrideUpdate;
 
@@ -243,6 +244,10 @@ void setUpdateFunction(UpdateFn fn, bool overrideUpdate) {
 void setResizeFunction(ResizeFn fn) {
 
 	resizeFn = fn;
+}
+
+void setImGuiFunction(ImGuiFn fn) {
+	imGuiFn = fn;
 }
 
 #pragma endregion
@@ -607,6 +612,9 @@ void defaultRenderScene()
 	//cout << "max SPF = " << (frameCounter->altMaximumSPF() /*/ 1000.0*/) << endl;
 	//cout << "min SPF = " << (frameCounter->altMinimumSPF() /*/ 1000.0*/) << endl;
 	//cout << "average SPF = " << (frameCounter->altAverageSPF() /*/ 1000.0*/) << endl;
+
+	if (imGuiFn != nullptr)
+		imGuiFn(window);
 
 	ImGui::End();
 
