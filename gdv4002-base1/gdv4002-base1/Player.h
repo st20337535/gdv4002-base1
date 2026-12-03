@@ -4,7 +4,6 @@
 
 class Player : public GameObject2D {
 private:
-    float playerSpeed;
     float mass;
     glm::vec2 velocity;
 public:
