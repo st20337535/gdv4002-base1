@@ -18,28 +18,40 @@ Player::Player(
 void Player::update(double tDelta) {
 	const float thrust = 2.0f;
 	
-	glm::vec2 F = glm::vec2(0.0f, 0.0f);
+	float force = 0.0f;
 
 	// accumulate forces
+
 	if (keys.test(Key::W)) {
-		F += glm::vec2(0.0f, thrust);
+		force += thrust;
 	}
 	if (keys.test(Key::S)) {
-		F += glm::vec2(0.0f, -thrust);
+		force -= thrust;
 	}
 	if (keys.test(Key::A)) {
-		F += glm::vec2(-thrust, 0.0f);
+		this->orientation += 1.0f * tDelta;
 	}
 	if (keys.test(Key::D)) {
-		F += glm::vec2(thrust, 0.0f);
+		this->orientation -= 1.0f * tDelta;
 	}
 
-	// calculate acceleration
-	glm::vec2 a = F * (1.0f / this->mass);
+	// movement vector can be represented as a triangle where the hypotenuse is the magnitude
+	// given the hypotenuse (magnitude), we can calculate the adjacent (x) and opposite (y) at other angles
+	// theta = asin o/h = acos a/h
+
+	// calculate acceleration (magnitude of movement vector)
+	float v = force * (1.0f / this->mass); // hypotenuse
 
 	// integrate to get new velocity
-	this->velocity += a * (float)tDelta;
+	float x = cosf(this->orientation) * v; // adjacent
+	float y = sinf(this->orientation) * v; // opposite
+	this->velocity += glm::vec2(x, y) * (float)tDelta;
+	printf("%f (%f, %f)\n", v, x, y);
 
 	// integrate to get new position
 	this->position += this->velocity * (float)tDelta;
+
+	// interpolate velocity to zero
+	// TODO: calculate deceleration based on mass?
+	this->velocity += (glm::vec2(0.0f, 0.0f) - this->velocity) * (float)tDelta;
 }
