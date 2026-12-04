@@ -1,7 +1,5 @@
 ﻿#include "Asteroid.h"
 #include "Engine.h"
-#include <iostream>
-#include <format>
 
 // Spawning logic & management
 

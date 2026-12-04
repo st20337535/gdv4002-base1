@@ -36,20 +36,19 @@ void Player::onUpdate(double tDelta) {
 
 	// interpolate velocity to zero so the ship stops moving when no key is pressed
 	// TODO: calculate deceleration based on mass?
-	this->velocity += (glm::vec2(0.0f, 0.0f) - this->velocity) * (float)tDelta;
+	this->velocity -= this->velocity * (float)tDelta;
 
 	// movement vector can be represented as a triangle where the hypotenuse is the magnitude
 	// given the hypotenuse (magnitude), we can find the length of the adjacent (x) and opposite (y) at a given angle
 	// theta = acos a/h = asin o/h
 
 	// calculate acceleration (magnitude of movement vector)
-	float v = force * (1.0f / this->mass); // hypotenuse
+	float length = force * (1.0f / this->mass); // hypotenuse
 
 	// integrate to get new velocity
-	float x = cosf(this->orientation) * v; // adjacent
-	float y = sinf(this->orientation) * v; // opposite
+	float x = cosf(this->orientation) * length; // adjacent
+	float y = sinf(this->orientation) * length; // opposite
 	this->velocity += glm::vec2(x, y) * (float)tDelta;
-	//printf("%f (%f,%f) (%f,%f) %f\n", v, x, y, this->position.x, this->position.y, this->orientation);
 }
 
 glm::vec2 Player::getVelocity() {
