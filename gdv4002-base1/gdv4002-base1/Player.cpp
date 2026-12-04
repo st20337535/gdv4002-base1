@@ -38,6 +38,7 @@ void Player::onUpdate(double tDelta) {
 
 	// interpolate velocity to zero so the ship stops moving when no key is pressed
 	// TODO: calculate deceleration based on mass?
+	// simplified form of v + ((0,0) - v) * dt
 	this->velocity -= this->velocity * (float)tDelta;
 
 	// movement vector can be represented as a triangle where the hypotenuse is the magnitude

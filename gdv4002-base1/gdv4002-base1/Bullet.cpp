@@ -1,5 +1,7 @@
 ﻿#include "Bullet.h"
 
+// Class implementation
+
 Bullet::Bullet(
 	glm::vec2 initPosition,
 	float initOrientation,

@@ -1,5 +1,10 @@
 ﻿#pragma once
+
 #include "GameObject2D.h"
+
+// Global functions
+
+// Bullet definition
 
 class Bullet : public GameObject2D {
 private:

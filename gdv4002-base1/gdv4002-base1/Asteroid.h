@@ -6,7 +6,7 @@
 
 void spawnAsteroid();
 
-// Asteroid class
+// Asteroid definition
 
 class Asteroid : public ScreenObject {
 private:

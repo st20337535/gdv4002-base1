@@ -24,11 +24,11 @@ void spawnAsteroid() {
 
 	// Randomise position
 
-	float inverse = orientation + glm::radians(180.0f);
-	inverse += glm::radians((float)(rand() % 90) - 45.0f); // offset angle so it doesn't aim straight for the origin
-
 	float width = getViewplaneWidth() / 2.0f;
 	float height = getViewplaneHeight() / 2.0f;
+
+	float inverse = orientation + glm::radians(180.0f);
+	inverse += glm::radians((float)(rand() % 90) - 45.0f); // offset angle so it doesn't aim straight for the origin
 	
 	float length = sqrtf(powf(width, 2) + powf(height, 2));
 	float pX = glm::clamp(cosf(inverse) * length, -width, width);
