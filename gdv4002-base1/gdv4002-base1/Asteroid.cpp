@@ -1,7 +1,11 @@
 ﻿#include "Asteroid.h"
 #include "Engine.h"
+#include "CullingManager.h"
+#include "Bullet.h"
 
 // Spawning logic & management
+
+static const glm::ivec2 TEXTURE_SIZE(8, 8);
 
 static const int ASTEROIDS_MAX = 100;
 static Asteroid* asteroids[ASTEROIDS_MAX] = { nullptr };
@@ -66,7 +70,8 @@ void spawnAsteroid() {
 		glm::vec2(size, size),
 		asteroidTexture,
 		initVelocity,
-		angularVelocity
+		angularVelocity,
+		TEXTURE_SIZE
 	);
 	
 	addObject("asteroid", asteroid);
@@ -80,12 +85,33 @@ Asteroid::Asteroid(
 	glm::vec2 initSize,
 	GLuint initTextureID,
 	glm::vec2 initVelocity,
-	float angularVelocity
-) : ScreenObject(initPosition, initOrientation, initSize, initTextureID) {
+	float angularVelocity,
+	glm::ivec2 _hitSize
+) : ScreenObject(
+	initPosition,
+	initOrientation,
+	initSize,
+	initTextureID,
+	_hitSize
+) {
 	this->velocity = initVelocity;
 	this->angularVelocity = angularVelocity;
 }
 
 void Asteroid::onUpdate(double tDelta) {
+	// integrate to get new orientation
 	this->orientation += this->angularVelocity * (float)tDelta;
+
+	// collide with bullets
+
+	GameObjectCollection bullets = getObjectCollection("bullet");
+	for (int i = 0; i < bullets.objectCount; i++) {
+		Bullet* bullet = (Bullet*)bullets.objectArray[i];
+		if (bullet == nullptr) continue;
+
+		if (this->isColliding(bullet->position, bullet->size)) {
+			CullingManager::instance->queueObject(this);
+			CullingManager::instance->queueObject(bullet);
+		}
+	}
 }

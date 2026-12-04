@@ -5,9 +5,11 @@ ScreenObject::ScreenObject(
 	glm::vec2 initPosition,
 	float initOrientation,
 	glm::vec2 initSize,
-	GLuint initTextureID
+	GLuint initTextureID,
+	glm::ivec2 hitSize = glm::ivec2(1.0f, 1.0f)
 ) : GameObject2D(initPosition, initOrientation, initSize, initTextureID) {
 	this->velocity = glm::vec2(0.0f, 0.0f);
+	this->hitSize = hitSize;
 }
 
 void ScreenObject::update(double tDelta) {
@@ -36,4 +38,19 @@ void ScreenObject::update(double tDelta) {
 		this->position.y -= planeHeight;
 }
 
-void ScreenObject::onUpdate(double tDelta) {}
+bool ScreenObject::isColliding(glm::vec2 tarPos, glm::vec2 tarSize) {
+	// TODO: improve
+	
+	float viewWidth = getViewplaneWidth();
+	float viewHeight = getViewplaneWidth();
+
+	glm::vec2 bounds = glm::vec2(
+		this->size.x * (float)this->hitSize.x / viewWidth,
+		this->size.y * (float)this->hitSize.y / viewHeight
+	);
+
+	glm::vec2 min = this->position - bounds / 2.0f;
+	glm::vec2 max = this->position + bounds / 2.0f;
+	return tarPos.x >= min.x && tarPos.y >= min.y
+		&& tarPos.x <= max.x && tarPos.y <= max.y;
+}

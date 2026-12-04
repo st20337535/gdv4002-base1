@@ -5,10 +5,12 @@
 class ScreenObject : public GameObject2D {
 protected:
 	glm::vec2 velocity;
+	glm::ivec2 hitSize;
 
-	virtual void onUpdate(double tDelta);
+	virtual void onUpdate(double tDelta) {}
 public:
-	ScreenObject(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID);
+	ScreenObject(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, glm::ivec2 hitSize);
 
 	void update(double tDelta) override;
+	bool isColliding(glm::vec2 tarPos, glm::vec2 tarSize);
 };

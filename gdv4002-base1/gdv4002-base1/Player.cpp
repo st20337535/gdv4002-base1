@@ -18,8 +18,9 @@ Player::Player(
 	float initOrientation,
 	glm::vec2 initSize,
 	GLuint initTextureID,
-	float mass
-) : ScreenObject(initPosition, initOrientation, initSize, initTextureID) {
+	float mass,
+	glm::ivec2 hitSize
+) : ScreenObject(initPosition, initOrientation, initSize, initTextureID, hitSize) {
 	this->mass = mass;
 	this->fireCooldown = 0.0f;
 }
@@ -46,10 +47,10 @@ void Player::onUpdate(double tDelta) {
 		force -= thrust;
 	}
 	if (keys.test(Key::A)) {
-		this->orientation += 1.0f * (float)tDelta;
+		this->orientation += 2.0f * (float)tDelta;
 	}
 	if (keys.test(Key::D)) {
-		this->orientation -= 1.0f * (float)tDelta;
+		this->orientation -= 2.0f * (float)tDelta;
 	}
 
 	// interpolate velocity to zero so the ship stops moving when no key is pressed

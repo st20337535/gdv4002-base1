@@ -44,8 +44,8 @@ void Bullet::update(double tDelta) {
 
 	// delete bullet when it's off-screen
 
-	float xBound = getViewplaneWidth() / 2.0f;
-	float yBound = getViewplaneHeight() / 2.0f;
+	float xBound = getViewplaneWidth() * 1.2f / 2.0f;
+	float yBound = getViewplaneHeight() * 1.2f / 2.0f;
 
 	if (
 		this->position.x < -xBound

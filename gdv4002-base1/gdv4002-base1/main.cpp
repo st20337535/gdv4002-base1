@@ -44,14 +44,15 @@ int main(void) {
 		0.0f,
 		glm::vec2(1.0f, 1.0f),
 		playerTexture,
-		1.0f
+		1.0f,
+		glm::ivec2(32, 32)
 	);
 
 	addObject("player", mainPlayer);
 
 	// Create asteroid
 
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < 5; i++)
 		spawnAsteroid();
 	
 	//

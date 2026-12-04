@@ -30,9 +30,8 @@ void CullingManager::queueObject(GameObject2D* object) {
 void CullingManager::process() {
 	Item* cursor = this->first;
 	while (cursor != nullptr) {
-		deleteObject(cursor->ptr);
-		
 		Item* next = cursor->next;
+		deleteObject(cursor->ptr);
 		delete cursor;
 		cursor = next;
 	}
