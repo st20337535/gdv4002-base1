@@ -24,6 +24,10 @@ static std::map<std::string, GameObject2D*> gameObjects;
 // count number of instances of a given object name in gameObjects
 static std::map<std::string, int> objectCount;
 
+// count number of times an object name has been used
+// never decrements to avoid conflicts after objects get deleted
+static std::map<std::string, int> nameCount;
+
 static bool _showAxisLines = true;
 
 static glm::vec4 backgroundColour(0.0f, 0.0f, 0.0f, 1.0f);
@@ -326,13 +330,15 @@ GameObject2D* addObject(const char* name, GameObject2D* newObject) {
 
 			// name not registered so insert first count instance
 			objectCount[name] = 1; // insert and initialise key with a value of 1
+			nameCount[name] = 0;
 			keyString = string(name);
 		}
 		else {
 
 			// name does exist so increase count
 			objectCount[collectionName] = objectCount[collectionName] + 1; // pre-increment count against 'name'
-			keyString = string(name) + to_string(objectCount[collectionName]);
+			nameCount[collectionName] += 1;
+			keyString = string(name) + to_string(nameCount[collectionName]);
 		}
 
 		// Store object
@@ -570,6 +576,15 @@ void setBackgroundColour(glm::vec4 newColour) {
 int getObjectCounts(string key) {
 
 	return objectCount[key];
+}
+
+int getTotalObjectCount() {
+	int total = 0;
+	
+	for (auto countIter = objectCount.begin(); countIter != objectCount.end(); countIter++)
+		total += countIter->second;
+
+	return total;
 }
 
 #pragma endregion
