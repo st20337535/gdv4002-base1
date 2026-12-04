@@ -30,7 +30,7 @@ void Player::onUpdate(double tDelta) {
 	// handle bullet firing
 
 	if (this->fireCooldown > 0.0f)
-		this->fireCooldown -= tDelta;
+		this->fireCooldown -= (float)tDelta;
 
 	if (keys.test(Key::SPACE))
 		this->fireBullet();

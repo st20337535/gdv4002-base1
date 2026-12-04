@@ -1,5 +1,6 @@
 ﻿#include "Bullet.h"
 #include "Engine.h"
+#include "CullingManager.h"
 
 // Spawning logic & management
 
@@ -25,16 +26,6 @@ void spawnBullet(glm::vec2 position, float orientation) {
 	addObject("bullet", bullet);
 }
 
-void cullBullets() {
-	GameObjectCollection bullets = getObjectCollection("bullet");
-
-	for (int i = 0; i < bullets.objectCount; i++) {
-		Bullet* bullet = (Bullet*)bullets.objectArray[i];
-		if (bullet != nullptr && bullet->shouldCull())
-			deleteObject(bullet);
-	}
-}
-
 // Class implementation
 
 Bullet::Bullet(
@@ -45,7 +36,6 @@ Bullet::Bullet(
 	glm::vec2 initVelocity
 ) : GameObject2D(initPosition, initOrientation, initSize, initTextureID) {
 	this->velocity = initVelocity;
-	this->canDelete = false;
 }
 
 void Bullet::update(double tDelta) {
@@ -64,10 +54,6 @@ void Bullet::update(double tDelta) {
 		|| this->position.y > yBound
 	) {
 		// schedule deletion, don't want to do this while the object is being accessed/iterated over
-		this->canDelete = true;
+		CullingManager::instance->queueObject(this);
 	}
-}
-
-bool Bullet::shouldCull() {
-	return this->canDelete;
 }

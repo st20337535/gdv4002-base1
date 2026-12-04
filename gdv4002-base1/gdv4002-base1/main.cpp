@@ -1,5 +1,6 @@
 #include "Engine.h"
 #include "Keys.h"
+#include "CullingManager.h"
 #include "Player.h"
 #include "Asteroid.h"
 #include "Bullet.h"
@@ -21,7 +22,6 @@ int main(void) {
 
 	// If the engine initialisation failed report error and exit
 	if (initResult != 0) {
-
 		fprintf(stderr, "Cannot setup game window!!!\n");
 		return initResult; // exit if setup failed
 	}
@@ -32,6 +32,8 @@ int main(void) {
 	//
 	// Setup game scene objects here
 	//
+
+	CullingManager::instance = new CullingManager();
 
 	// Create player
 
@@ -70,7 +72,7 @@ int main(void) {
 }
 
 void handleUpdate(GLFWwindow* window, double tDelta) {
-	cullBullets();
+	CullingManager::instance->process();
 }
 
 void handleKeyboard(GLFWwindow* window, int key, int scancode, int action, int mods) {
