@@ -5,10 +5,8 @@ ScreenObject::ScreenObject(
 	glm::vec2 initPosition,
 	float initOrientation,
 	glm::vec2 initSize,
-	GLuint initTextureID,
-	float mass
+	GLuint initTextureID
 ) : GameObject2D(initPosition, initOrientation, initSize, initTextureID) {
-	this->mass = mass;
 	this->velocity = glm::vec2(0.0f, 0.0f);
 }
 

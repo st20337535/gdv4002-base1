@@ -67,7 +67,6 @@ void spawnAsteroid() {
 		orientation,
 		glm::vec2(size, size),
 		asteroidTexture,
-		size,
 		initVelocity,
 		angularVelocity
 	);
@@ -82,10 +81,9 @@ Asteroid::Asteroid(
 	float initOrientation,
 	glm::vec2 initSize,
 	GLuint initTextureID,
-	float initMass,
 	glm::vec2 initVelocity,
 	float angularVelocity
-) : ScreenObject(initPosition, initOrientation, initSize, initTextureID, initMass) {
+) : ScreenObject(initPosition, initOrientation, initSize, initTextureID) {
 	this->velocity = initVelocity;
 	this->angularVelocity = angularVelocity;
 }

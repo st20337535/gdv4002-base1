@@ -11,8 +11,10 @@ Player::Player(
 	float initOrientation,
 	glm::vec2 initSize,
 	GLuint initTextureID,
-	float initMass
-) : ScreenObject(initPosition, initOrientation, initSize, initTextureID, initMass) {}
+	float mass
+) : ScreenObject(initPosition, initOrientation, initSize, initTextureID) {
+	this->mass = mass;
+}
 
 void Player::onUpdate(double tDelta) {
 	const float thrust = 2.0f;
