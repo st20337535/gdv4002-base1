@@ -5,7 +5,13 @@
 #include "Keys.h"
 #include <bitset>
 
+// Global variables
+
+static const float FIRE_RATE = 0.25f; // seconds
+
 extern std::bitset<5> keys;
+
+// Class implementation
 
 Player::Player(
 	glm::vec2 initPosition,
@@ -15,16 +21,19 @@ Player::Player(
 	float mass
 ) : ScreenObject(initPosition, initOrientation, initSize, initTextureID) {
 	this->mass = mass;
+	this->fireCooldown = 0.0f;
 }
 
 void Player::onUpdate(double tDelta) {
 	const float thrust = 2.0f;
 	
-	// fire bullets
+	// handle bullet firing
 
-	if (keys.test(Key::SPACE)) {
-		spawnBullet(this->position, this->orientation);
-	}
+	if (this->fireCooldown > 0.0f)
+		this->fireCooldown -= tDelta;
+
+	if (keys.test(Key::SPACE))
+		this->fireBullet();
 
 	// accumulate forces
 
@@ -59,6 +68,12 @@ void Player::onUpdate(double tDelta) {
 	float x = cosf(this->orientation) * length; // adjacent
 	float y = sinf(this->orientation) * length; // opposite
 	this->velocity += glm::vec2(x, y) * (float)tDelta;
+}
+
+void Player::fireBullet() {
+	if (this->fireCooldown > 0.0f) return;
+	spawnBullet(this->position, this->orientation);
+	this->fireCooldown = FIRE_RATE;
 }
 
 glm::vec2 Player::getVelocity() {

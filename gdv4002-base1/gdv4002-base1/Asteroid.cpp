@@ -39,14 +39,12 @@ void spawnAsteroid() {
 
 	const float maxSize = 0.25f;
 	const float minSize = 0.1f;
-
 	float size = minSize + (maxSize - minSize) * (float)rand() / (float)RAND_MAX;
 
 	// Randomise linear velocity
 
 	const float maxSpeed = 2.0f;
 	const float minSpeed = 0.5f;
-	
 	float speed = minSpeed + (maxSpeed - minSpeed) * (float)rand() / (float)RAND_MAX;
 
 	float vX = cosf(orientation) * speed;
