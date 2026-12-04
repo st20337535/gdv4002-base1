@@ -57,7 +57,7 @@ void spawnAsteroid() {
 	
 	float angularVelocity = glm::radians((float)(rand() % 120)) - glm::radians(60.0f);
 	
-	// Create asteroid
+	// Create asteroid object
 
 	if (asteroidTexture == 0) // cache texture
 		asteroidTexture = loadTexture("Resources\\Textures\\mcblock01.png", TextureProperties::NearestFilterTexture());

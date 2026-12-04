@@ -132,6 +132,7 @@ glm::vec4 getBackgroundColour();
 void setBackgroundColour(glm::vec4 newColour);
 
 int getObjectCounts(std::string key);
+int getTotalObjectCount();
 
 //
 // Test functions

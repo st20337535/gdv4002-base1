@@ -1,6 +1,7 @@
 ﻿#include "Player.h"
 #include "Engine.h"
 #include "ScreenObject.h"
+#include "Bullet.h"
 #include "Keys.h"
 #include <bitset>
 
@@ -19,9 +20,15 @@ Player::Player(
 void Player::onUpdate(double tDelta) {
 	const float thrust = 2.0f;
 	
-	float force = 0.0f;
+	// fire bullets
+
+	if (keys.test(Key::SPACE)) {
+		spawnBullet(this->position, this->orientation);
+	}
 
 	// accumulate forces
+
+	float force = 0.0f;
 
 	if (keys.test(Key::W)) {
 		force += thrust;

@@ -2,6 +2,7 @@
 #include "Keys.h"
 #include "Player.h"
 #include "Asteroid.h"
+#include "Bullet.h"
 #include <bitset>
 
 // Function prototypes
@@ -69,7 +70,7 @@ int main(void) {
 }
 
 void handleUpdate(GLFWwindow* window, double tDelta) {
-	
+	cullBullets();
 }
 
 void handleKeyboard(GLFWwindow* window, int key, int scancode, int action, int mods) {
@@ -105,10 +106,12 @@ void drawImGui(GLFWwindow* window) {
 
 	ImGui::Spacing();
 
-	ImGui::Text("Angle: %.2f (%.2fdeg)", player->orientation, fmodf(glm::degrees(player->orientation), 360.0f));
+	ImGui::Text("Objects: %d", getTotalObjectCount());
 
-	ImGui::Text("Position: (%.3f,%.3f)", player->position.x, player->position.y);
+	ImGui::Spacing();
 
 	glm::vec2 velocity = player->getVelocity();
+	ImGui::Text("Angle: %.2f (%.2fdeg)", player->orientation, fmodf(glm::degrees(player->orientation), 360.0f));
+	ImGui::Text("Position: (%.3f,%.3f)", player->position.x, player->position.y);
 	ImGui::Text("Velocity: (%.3f,%.3f)", velocity.x, velocity.y);
 }
