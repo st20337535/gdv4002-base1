@@ -34,26 +34,11 @@ Bullet::Bullet(
 	glm::vec2 initSize,
 	GLuint initTextureID,
 	glm::vec2 initVelocity
-) : GameObject2D(initPosition, initOrientation, initSize, initTextureID) {
+) : ScreenObject(initPosition, initOrientation, initSize, initTextureID, initSize) {
 	this->velocity = initVelocity;
 }
 
-void Bullet::update(double tDelta) {
-	// integrate to get new position
-	this->position += this->velocity * (float)tDelta;
-
-	// delete bullet when it's off-screen
-
-	float xBound = getViewplaneWidth() * 1.2f / 2.0f;
-	float yBound = getViewplaneHeight() * 1.2f / 2.0f;
-
-	if (
-		this->position.x < -xBound
-		|| this->position.y < -yBound
-		|| this->position.x > xBound
-		|| this->position.y > yBound
-	) {
-		// schedule deletion, don't want to do this while the object is being accessed/iterated over
-		CullingManager::instance->queueObject(this);
-	}
+void Bullet::onOffScreen(float wrapx, float wrapy) {
+	// schedule deletion, don't want to do this while the object is being accessed/iterated over
+	CullingManager::instance->queueObject(this);
 }

@@ -28,14 +28,14 @@ void ScreenObject::update(double tDelta) {
 	float yBound = planeHeight / 2.0f;
 
 	if (this->position.x < -xBound)
-		this->position.x += planeWidth;
+		this->onOffScreen(planeWidth, 0.0f);
 	else if (this->position.x > xBound)
-		this->position.x -= planeWidth;
+		this->onOffScreen(-planeWidth, 0.0f);
 
 	if (this->position.y < -yBound)
-		this->position.y += planeHeight;
+		this->onOffScreen(0.0f, planeHeight);
 	else if (this->position.y > yBound)
-		this->position.y -= planeHeight;
+		this->onOffScreen(0.0f, -planeHeight);
 }
 
 bool ScreenObject::isColliding(glm::vec2 tarPos, glm::vec2 tarSize) {
@@ -53,4 +53,9 @@ bool ScreenObject::isColliding(glm::vec2 tarPos, glm::vec2 tarSize) {
 	glm::vec2 max = this->position + bounds / 2.0f;
 	return tarPos.x >= min.x && tarPos.y >= min.y
 		&& tarPos.x <= max.x && tarPos.y <= max.y;
+}
+
+void ScreenObject::onOffScreen(float wrapx, float wrapy) {
+	this->position.x += wrapx;
+	this->position.y += wrapy;
 }
