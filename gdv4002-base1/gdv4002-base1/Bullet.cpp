@@ -19,7 +19,7 @@ void spawnBullet(glm::vec2 position, float orientation) {
 		position,
 		orientation,
 		glm::vec2(0.05f, 0.05f),
-		nullptr,
+		0,
 		initVelocity
 	);
 
@@ -32,9 +32,9 @@ Bullet::Bullet(
 	glm::vec2 initPosition,
 	float initOrientation,
 	glm::vec2 initSize,
-	Texture* initTexture,
+	GLuint initTextureID,
 	glm::vec2 initVelocity
-) : ScreenObject(initPosition, initOrientation, initSize, initTexture, initSize) {
+) : ScreenObject(initPosition, initOrientation, initSize, initTextureID, initSize) {
 	this->velocity = initVelocity;
 }
 

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "GraphicsCore.h"
-#include "Texture.h"
 
 // Structure to define properties for new textures
 struct TextureProperties {
@@ -59,4 +58,4 @@ struct TextureProperties {
 enum CGMipmapGenMode { CG_NO_MIPMAP_GEN = 0, CG_CORE_MIPMAP_GEN, CG_EXT_MIPMAP_GEN };
 
 // FreeImage texture loader
-Texture* fiLoadTexture(const char *filename, const TextureProperties properties = TextureProperties());
+GLuint fiLoadTexture(const char *filename, const TextureProperties properties = TextureProperties());

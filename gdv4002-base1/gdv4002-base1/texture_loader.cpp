@@ -27,7 +27,7 @@ static void initialiseMipmapMode() {
 
 #pragma region FreeImagePlus texture loader
 
-Texture* fiLoadTexture(const char *filename, const TextureProperties properties) {
+GLuint fiLoadTexture(const char *filename, const TextureProperties properties) {
 
 	BOOL				fiOkay = FALSE;
 	GLuint				newTexture = 0;
@@ -93,9 +93,9 @@ Texture* fiLoadTexture(const char *filename, const TextureProperties properties)
 			else if (mipmapGenMode == CG_EXT_MIPMAP_GEN)
 				glGenerateMipmapEXT(GL_TEXTURE_2D);
 		}
-	} else return nullptr;
+	}
 
-	return new Texture { newTexture, glm::ivec2(w, h) };
+	return newTexture;
 }
 
 #pragma endregion

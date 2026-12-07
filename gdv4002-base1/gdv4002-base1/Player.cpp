@@ -17,10 +17,10 @@ Player::Player(
 	glm::vec2 initPosition,
 	float initOrientation,
 	glm::vec2 initSize,
-	Texture* initTexture,
+	GLuint initTextureID,
 	float mass,
 	glm::ivec2 hitSize
-) : ScreenObject(initPosition, initOrientation, initSize, initTexture, hitSize) {
+) : ScreenObject(initPosition, initOrientation, initSize, initTextureID, hitSize) {
 	this->mass = mass;
 	this->fireCooldown = 0.0f;
 }

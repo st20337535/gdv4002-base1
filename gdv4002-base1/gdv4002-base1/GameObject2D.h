@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Texture.h"
+#include "GraphicsCore.h"
 #include <glm/glm.hpp>
 
 class GameObject2D {
@@ -16,10 +16,10 @@ public:
 	glm::vec2		size = glm::vec2(1.0f, 1.0f); 
 	
 	// textureID for assigned "sprite" image
-	Texture*			texture = nullptr;
+	GLuint			textureID;
 
 	GameObject2D();
-	GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, Texture* initTexture);
+	GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID);
 
 	virtual ~GameObject2D();
 

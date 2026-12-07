@@ -37,7 +37,7 @@ int main(void) {
 
 	// Create player
 
-	Texture* playerTexture = loadTexture("Resources\\Textures\\player1_ship.png", TextureProperties::NearestFilterTexture());
+	GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png", TextureProperties::NearestFilterTexture());
 
 	Player* mainPlayer = new Player(
 		glm::vec2(0.0f, 0.0f),

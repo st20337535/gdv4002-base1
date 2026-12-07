@@ -12,5 +12,5 @@ class Bullet : public ScreenObject {
 private:
 	void onOffScreen(float wrapx, float wrapy) override;
 public:
-	Bullet(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, Texture* initTexture, glm::vec2 initVelocity);
+	Bullet(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, glm::vec2 initVelocity);
 };
