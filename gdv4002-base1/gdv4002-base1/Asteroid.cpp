@@ -1,7 +1,5 @@
 ﻿#include "Asteroid.h"
 #include "Engine.h"
-#include "CullingManager.h"
-#include "Bullet.h"
 
 // Spawning logic & management
 
@@ -96,17 +94,4 @@ Asteroid::Asteroid(
 void Asteroid::onUpdate(double tDelta) {
 	// integrate to get new orientation
 	this->orientation += this->angularVelocity * (float)tDelta;
-
-	// collide with bullets
-
-	GameObjectCollection bullets = getObjectCollection("bullet");
-	for (int i = 0; i < bullets.objectCount; i++) {
-		Bullet* bullet = (Bullet*)bullets.objectArray[i];
-		if (bullet == nullptr) continue;
-
-		if (this->isColliding(bullet->position, bullet->size)) {
-			CullingManager::instance->queueObject(this);
-			CullingManager::instance->queueObject(bullet);
-		}
-	}
 }

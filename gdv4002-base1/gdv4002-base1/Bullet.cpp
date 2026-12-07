@@ -1,6 +1,6 @@
 ﻿#include "Bullet.h"
 #include "Engine.h"
-#include "CullingManager.h"
+#include "Asteroid.h"
 
 // Spawning logic & management
 
@@ -38,7 +38,20 @@ Bullet::Bullet(
 	this->velocity = initVelocity;
 }
 
+void Bullet::onUpdate(double tDelta) {
+	GameObjectCollection asteroids = getObjectCollection("asteroid");
+	for (int i = 0; i < asteroids.objectCount; i++) {
+		Asteroid* asteroid = (Asteroid*)asteroids.objectArray[i];
+		if (asteroid == nullptr) continue;
+
+		if (asteroid->isColliding(this->position, this->size)) {
+			this->destroy();
+			asteroid->destroy();
+		}
+	}
+}
+
 void Bullet::onOffScreen(float wrapx, float wrapy) {
 	// schedule deletion, don't want to do this while the object is being accessed/iterated over
-	CullingManager::instance->queueObject(this);
+	this->destroy();
 }

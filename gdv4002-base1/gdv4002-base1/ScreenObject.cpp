@@ -1,5 +1,6 @@
 ﻿#include "ScreenObject.h"
 #include "Engine.h"
+#include "CullingManager.h"
 
 ScreenObject::ScreenObject(
 	glm::vec2 initPosition,
@@ -8,6 +9,7 @@ ScreenObject::ScreenObject(
 	GLuint initTextureID
 ) : GameObject2D(initPosition, initOrientation, initSize, initTextureID) {
 	this->velocity = glm::vec2(0.0f, 0.0f);
+	this->isDeleting = false;
 }
 
 void ScreenObject::update(double tDelta) {
@@ -36,6 +38,11 @@ void ScreenObject::update(double tDelta) {
 		this->onOffScreen(0.0f, -planeHeight);
 }
 
+void ScreenObject::onOffScreen(float wrapx, float wrapy) {
+	this->position.x += wrapx;
+	this->position.y += wrapy;
+}
+
 bool ScreenObject::isColliding(glm::vec2 tarPos, glm::vec2 tarSize) {
 	// TODO: improve
 	// treats target as a single point in space, doesn't account for size
@@ -46,7 +53,11 @@ bool ScreenObject::isColliding(glm::vec2 tarPos, glm::vec2 tarSize) {
 		&& tarPos.x <= max.x && tarPos.y <= max.y;
 }
 
-void ScreenObject::onOffScreen(float wrapx, float wrapy) {
-	this->position.x += wrapx;
-	this->position.y += wrapy;
+void ScreenObject::destroy() {
+	// don't attempt to double free
+	if (this->isDeleting) return;
+	
+	CullingManager::instance->queueObject(this);
+	
+	this->isDeleting = true;
 }
