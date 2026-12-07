@@ -3,7 +3,6 @@
 #include "CullingManager.h"
 #include "Player.h"
 #include "Asteroid.h"
-#include "Bullet.h"
 #include <bitset>
 
 // Function prototypes
@@ -44,8 +43,7 @@ int main(void) {
 		0.0f,
 		glm::vec2(1.0f, 1.0f),
 		playerTexture,
-		1.0f,
-		glm::ivec2(32, 32)
+		1.0f
 	);
 
 	addObject("player", mainPlayer);

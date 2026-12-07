@@ -5,8 +5,6 @@
 
 // Spawning logic & management
 
-static const glm::ivec2 TEXTURE_SIZE(8, 8);
-
 static const int ASTEROIDS_MAX = 100;
 static Asteroid* asteroids[ASTEROIDS_MAX] = { nullptr };
 
@@ -70,8 +68,7 @@ void spawnAsteroid() {
 		glm::vec2(size, size),
 		asteroidTexture,
 		initVelocity,
-		angularVelocity,
-		TEXTURE_SIZE
+		angularVelocity
 	);
 	
 	addObject("asteroid", asteroid);
@@ -85,14 +82,12 @@ Asteroid::Asteroid(
 	glm::vec2 initSize,
 	GLuint initTextureID,
 	glm::vec2 initVelocity,
-	float angularVelocity,
-	glm::ivec2 _hitSize
+	float angularVelocity
 ) : ScreenObject(
 	initPosition,
 	initOrientation,
 	initSize,
-	initTextureID,
-	_hitSize
+	initTextureID
 ) {
 	this->velocity = initVelocity;
 	this->angularVelocity = angularVelocity;

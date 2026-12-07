@@ -34,7 +34,7 @@ Bullet::Bullet(
 	glm::vec2 initSize,
 	GLuint initTextureID,
 	glm::vec2 initVelocity
-) : ScreenObject(initPosition, initOrientation, initSize, initTextureID, initSize) {
+) : ScreenObject(initPosition, initOrientation, initSize, initTextureID) {
 	this->velocity = initVelocity;
 }
 
