@@ -92,7 +92,7 @@ void setImGuiFunction(ImGuiFn fn);
 //
 
 // Load a new texture image and return the OpenGL texture ID.  Store the texture internally in the engine for later use.
-GLuint loadTexture(const char* texturePath, TextureProperties texProperties = TextureProperties());
+Texture* loadTexture(const char* texturePath, TextureProperties texProperties = TextureProperties());
 
 // Provide properties to add a new game object.  This takes relevant properties and creates a new GameObject2D object in the game scene.
 GameObject2D* addObject(

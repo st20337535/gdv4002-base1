@@ -10,7 +10,7 @@ static const glm::ivec2 TEXTURE_SIZE(8, 8);
 static const int ASTEROIDS_MAX = 100;
 static Asteroid* asteroids[ASTEROIDS_MAX] = { nullptr };
 
-static GLuint asteroidTexture;
+static Texture* asteroidTexture;
 
 void spawnAsteroid() {
 	int index = 0;
@@ -61,7 +61,7 @@ void spawnAsteroid() {
 	
 	// Create asteroid object
 
-	if (asteroidTexture == 0) // cache texture
+	if (asteroidTexture == nullptr) // cache texture
 		asteroidTexture = loadTexture("Resources\\Textures\\mcblock01.png", TextureProperties::NearestFilterTexture());
 
 	Asteroid* asteroid = new Asteroid(
@@ -83,7 +83,7 @@ Asteroid::Asteroid(
 	glm::vec2 initPosition,
 	float initOrientation,
 	glm::vec2 initSize,
-	GLuint initTextureID,
+	Texture* initTexture,
 	glm::vec2 initVelocity,
 	float angularVelocity,
 	glm::ivec2 _hitSize
@@ -91,7 +91,7 @@ Asteroid::Asteroid(
 	initPosition,
 	initOrientation,
 	initSize,
-	initTextureID,
+	initTexture,
 	_hitSize
 ) {
 	this->velocity = initVelocity;

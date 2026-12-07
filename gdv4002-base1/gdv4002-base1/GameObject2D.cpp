@@ -3,12 +3,12 @@
 GameObject2D::GameObject2D() {
 }
 
-GameObject2D::GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID) {
+GameObject2D::GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, Texture* initTexture) {
 
 	position = initPosition;
 	orientation = initOrientation;
 	size = initSize;
-	textureID = initTextureID;
+	texture = initTexture;
 }
 
 GameObject2D::~GameObject2D() {
@@ -25,10 +25,9 @@ void GameObject2D::render() {
 	glRotatef(glm::degrees(orientation), 0.0f, 0.0f, 1.0f);
 	glScalef(size.x, size.y, 1.0f);
 
-	if (textureID > 0) {
-
+	if (texture != nullptr) {
 		glEnable(GL_TEXTURE_2D);
-		glBindTexture(GL_TEXTURE_2D, textureID);
+		glBindTexture(GL_TEXTURE_2D, texture->textureID);
 	}
 
 	glBegin(GL_TRIANGLE_STRIP);
@@ -49,7 +48,7 @@ void GameObject2D::render() {
 
 	glEnd();
 
-	if (textureID > 0) {
+	if (texture != nullptr) {
 
 		glDisable(GL_TEXTURE_2D);
 	}

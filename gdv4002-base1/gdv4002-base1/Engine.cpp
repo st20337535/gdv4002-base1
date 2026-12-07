@@ -16,7 +16,7 @@ static glm::vec2 viewplaneSize = glm::vec2(5.0f, 5.0f);
 static float viewplaneAspect = 1.0f;
 
 // Store single copy of textures in map - use path as key so don't load same texture more than once
-static std::map<std::string, GLuint> textureLib;
+static std::map<std::string, Texture*> textureLib;
 
 // Store objects with a name key
 static std::map<std::string, GameObject2D*> gameObjects;
@@ -263,10 +263,10 @@ void setImGuiFunction(ImGuiFn fn) {
 // Update / Query engine state
 //
 
-GLuint loadTexture(const char* texturePath, TextureProperties texProperties) {
+Texture* loadTexture(const char* texturePath, TextureProperties texProperties) {
 
 	// Setup texture
-	GLuint texture = 0;
+	Texture* texture = nullptr;
 
 	if (texturePath != nullptr) {
 
@@ -280,7 +280,7 @@ GLuint loadTexture(const char* texturePath, TextureProperties texProperties) {
 
 			// texturePath not seen before so load texture
 			texture = fiLoadTexture(texturePath, texProperties);
-			if (texture > 0) {
+			if (texture != nullptr) {
 
 				textureLib[texturePath] = texture;
 			}
@@ -294,7 +294,7 @@ GLuint loadTexture(const char* texturePath, TextureProperties texProperties) {
 GameObject2D* addObject(const char* name, glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, const char* texturePath, TextureProperties texProperties) {
 
 	// Setup texture
-	GLuint texture = loadTexture(texturePath, texProperties);
+	Texture* texture = loadTexture(texturePath, texProperties);
 
 	// Create new object
 	GameObject2D* newObject = new GameObject2D(initPosition, initOrientation, initSize, texture);

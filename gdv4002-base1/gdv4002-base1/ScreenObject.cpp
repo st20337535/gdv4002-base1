@@ -5,9 +5,9 @@ ScreenObject::ScreenObject(
 	glm::vec2 initPosition,
 	float initOrientation,
 	glm::vec2 initSize,
-	GLuint initTextureID,
+	Texture* initTexture,
 	glm::ivec2 hitSize = glm::ivec2(1.0f, 1.0f)
-) : GameObject2D(initPosition, initOrientation, initSize, initTextureID) {
+) : GameObject2D(initPosition, initOrientation, initSize, initTexture) {
 	this->velocity = glm::vec2(0.0f, 0.0f);
 	this->hitSize = hitSize;
 }
