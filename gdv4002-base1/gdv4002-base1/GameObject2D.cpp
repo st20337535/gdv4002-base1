@@ -1,10 +1,11 @@
 #include "GameObject2D.h"
+#include "CullingManager.h"
 
 GameObject2D::GameObject2D() {
 }
 
 GameObject2D::GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID) {
-
+	isDestroyed = false;
 	position = initPosition;
 	orientation = initOrientation;
 	size = initSize;
@@ -58,3 +59,12 @@ void GameObject2D::render() {
 }
 
 void GameObject2D::update(double tDelta) {}
+
+void GameObject2D::destroy() {
+	// don't attempt to double free
+	if (this->isDestroyed) return;
+	
+	CullingManager::instance->queueObject(this);
+	
+	this->isDestroyed = true;
+}

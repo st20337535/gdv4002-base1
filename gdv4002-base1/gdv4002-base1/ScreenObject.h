@@ -6,8 +6,6 @@ class ScreenObject : public GameObject2D {
 protected:
 	glm::vec2 velocity;
 private:
-	bool isDeleting;
-	
 	virtual void onUpdate(double tDelta) {}
 	virtual void onOffScreen(float wrapx, float wrapy);
 public:

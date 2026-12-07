@@ -4,6 +4,8 @@
 #include <glm/glm.hpp>
 
 class GameObject2D {
+private:
+	bool isDestroyed = false;
 
 public:
 
@@ -25,4 +27,5 @@ public:
 
 	virtual void render();
 	virtual void update(double tDelta);
+	virtual void destroy();
 };
