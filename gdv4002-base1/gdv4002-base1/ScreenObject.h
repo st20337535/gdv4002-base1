@@ -12,5 +12,5 @@ public:
 	ScreenObject(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID);
 
 	void update(double tDelta) override;
-	bool isColliding(glm::vec2 tarPos, glm::vec2 tarSize);
+	bool isOverlapping(glm::vec2 tarPos);
 };

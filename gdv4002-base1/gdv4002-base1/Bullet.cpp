@@ -44,7 +44,7 @@ void Bullet::onUpdate(double tDelta) {
 		Asteroid* asteroid = (Asteroid*)asteroids.objectArray[i];
 		if (asteroid == nullptr) continue;
 
-		if (asteroid->isColliding(this->position, this->size)) {
+		if (asteroid->isOverlapping(this->position)) {
 			this->destroy();
 			asteroid->destroy();
 		}
