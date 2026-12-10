@@ -1,6 +1,10 @@
 ﻿#include "AsteroidManager.h"
 #include "Engine.h"
 
+// Constants
+
+static const int ASTEROIDS_MAX = 100;
+
 // Singleton
 
 AsteroidManager* AsteroidManager::instance = nullptr;
@@ -12,25 +16,13 @@ AsteroidManager::AsteroidManager() {
 	this->rng = std::mt19937(rd());
 }
 
-int AsteroidManager::getNextIndex() {
-	int index = 0;
-	while (index < ASTEROIDS_MAX && asteroids[index] != nullptr)
-		index++;
-
-	// Return sentinel value to indicate failure
-	if (index >= ASTEROIDS_MAX)
-		index = -1;
-	
-	return index;
-}
 
 void AsteroidManager::update() {
 	
 }
 
 void AsteroidManager::spawn() {
-	int index = this->getNextIndex();
-	if (index == -1) {
+	if (getObjectCounts("asteroid") >= ASTEROIDS_MAX) {
 		printf("Max number of asteroids reached, can't spawn more\n");
 		return;
 	}
@@ -76,14 +68,14 @@ void AsteroidManager::spawn() {
 	
 	// Create asteroid object
 
-	if (asteroidTexture == 0) // cache texture
-		asteroidTexture = loadTexture("Resources\\Textures\\mcblock01.png", TextureProperties::NearestFilterTexture());
+	if (this->asteroidTexture == 0) // cache texture
+		this->asteroidTexture = loadTexture("Resources\\Textures\\mcblock01.png", TextureProperties::NearestFilterTexture());
 
 	Asteroid* asteroid = new Asteroid(
 		position,
 		orientation,
 		glm::vec2(size, size),
-		asteroidTexture,
+		this->asteroidTexture,
 		initVelocity,
 		angularVelocity
 	);
