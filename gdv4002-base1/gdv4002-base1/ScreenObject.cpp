@@ -45,8 +45,8 @@ bool ScreenObject::isColliding(glm::vec2 tarPos, glm::vec2 tarSize) {
 	// TODO: improve
 	// treats target as a single point in space, doesn't account for size
 
-	glm::vec2 min = this->position - this->size.x / 2.0f;
-	glm::vec2 max = this->position + this->size.y / 2.0f;
+	glm::vec2 min = this->position - this->size / 2.0f;
+	glm::vec2 max = this->position + this->size / 2.0f;
 	return tarPos.x >= min.x && tarPos.y >= min.y
 		&& tarPos.x <= max.x && tarPos.y <= max.y;
 }

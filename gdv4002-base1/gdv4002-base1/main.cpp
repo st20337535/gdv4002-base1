@@ -1,6 +1,7 @@
 #include "Engine.h"
 #include "Keys.h"
 #include "CullingManager.h"
+#include "AsteroidManager.h"
 #include "Player.h"
 #include "Asteroid.h"
 #include <bitset>
@@ -28,11 +29,14 @@ int main(void) {
 	// Seed random number generator
 	srand(time(0));
 
+	// Initialise singletons
+
+	AsteroidManager::instance = new AsteroidManager();
+	CullingManager::instance = new CullingManager();
+	
 	//
 	// Setup game scene objects here
 	//
-
-	CullingManager::instance = new CullingManager();
 
 	// Create player
 
@@ -51,7 +55,7 @@ int main(void) {
 	// Create asteroid
 
 	for (int i = 0; i < 5; i++)
-		spawnAsteroid();
+		AsteroidManager::instance->spawn();
 	
 	//
 	// Set callback functions

@@ -5,7 +5,7 @@
 
 CullingManager* CullingManager::instance = nullptr;
 
-// CullingManager
+// CullingManager impl
 
 CullingManager::CullingManager() {
 	this->first = nullptr;

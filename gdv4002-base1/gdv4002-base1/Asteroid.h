@@ -2,10 +2,6 @@
 
 #include "ScreenObject.h"
 
-// Global functions
-
-void spawnAsteroid();
-
 // Asteroid definition
 
 class Asteroid : public ScreenObject {
