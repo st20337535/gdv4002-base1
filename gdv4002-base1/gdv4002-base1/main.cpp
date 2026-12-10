@@ -26,9 +26,6 @@ int main(void) {
 		return initResult; // exit if setup failed
 	}
 
-	// Seed random number generator
-	srand(time(0));
-
 	// Initialise singletons
 
 	AsteroidManager::instance = new AsteroidManager();

@@ -7,7 +7,10 @@ AsteroidManager* AsteroidManager::instance = nullptr;
 
 // AsteroidManager impl
 
-AsteroidManager::AsteroidManager() {}
+AsteroidManager::AsteroidManager() {
+	std::random_device rd;
+	this->rng = std::mt19937(rd());
+}
 
 int AsteroidManager::getNextIndex() {
 	int index = 0;
@@ -32,9 +35,16 @@ void AsteroidManager::spawn() {
 		return;
 	}
 
-	// Randomise orientation
+	// Setup distributions
 
-	float orientation = glm::radians((float)(rand() % 360)) - glm::radians(180.0f);
+	auto normDist = std::uniform_real_distribution<float>(-1.0f, 1.0f);
+
+	auto sizeDist = std::uniform_real_distribution<float>(0.1f, 0.3f);
+	auto speedDist = std::uniform_real_distribution<float>(0.5f, 2.0f);
+	
+	// Randomise orientation
+	
+	float orientation = glm::radians(normDist(this->rng) * 180.0f);
 
 	// Randomise position
 
@@ -42,7 +52,7 @@ void AsteroidManager::spawn() {
 	float height = getViewplaneHeight() / 2.0f;
 
 	float inverse = orientation + glm::radians(180.0f);
-	inverse += glm::radians((float)(rand() % 90) - 45.0f); // offset angle so it doesn't aim straight for the origin
+	inverse += glm::radians(normDist(this->rng) * 45.0f); // offset angle so it doesn't aim straight for the origin
 	
 	float length = sqrtf(powf(width, 2) + powf(height, 2));
 	float pX = glm::clamp(cosf(inverse) * length, -width, width);
@@ -51,23 +61,18 @@ void AsteroidManager::spawn() {
 
 	// Randomise size
 
-	const float maxSize = 0.25f;
-	const float minSize = 0.1f;
-	float size = minSize + (maxSize - minSize) * (float)rand() / (float)RAND_MAX;
+	float size = sizeDist(this->rng);
 
 	// Randomise linear velocity
-
-	const float maxSpeed = 2.0f;
-	const float minSpeed = 0.5f;
-	float speed = minSpeed + (maxSpeed - minSpeed) * (float)rand() / (float)RAND_MAX;
-
+	
+	float speed = speedDist(this->rng);
 	float vX = cosf(orientation) * speed;
 	float vY = sinf(orientation) * speed;
 	glm::vec2 initVelocity = glm::vec2(vX, vY);
 
 	// Randomise rotational velocity
 	
-	float angularVelocity = glm::radians((float)(rand() % 120)) - glm::radians(60.0f);
+	float angularVelocity = glm::radians(normDist(this->rng) * 60.0f);
 	
 	// Create asteroid object
 
