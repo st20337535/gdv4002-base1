@@ -1,10 +1,6 @@
 ﻿#include "AsteroidManager.h"
 #include "Engine.h"
 
-// Constants
-
-static const int ASTEROIDS_MAX = 100;
-
 // Singleton
 
 AsteroidManager* AsteroidManager::instance = nullptr;
@@ -16,13 +12,26 @@ AsteroidManager::AsteroidManager() {
 	this->rng = std::mt19937(rd());
 }
 
-
-void AsteroidManager::update() {
+void AsteroidManager::update(double tDelta) {
+	this->counter += (float)tDelta;
 	
+	int asteroidCt = getObjectCounts(ASTEROID_ID);
+
+	// don't try to spawn more asteroids if too many are on screen
+	if (asteroidCt >= ASTEROID_MAX) return;
+
+	// spawn timer scales with number of asteroids currently on screen
+	float timeToNextSpawn = 0.5f + 5.0f * (float)ceil(asteroidCt / 5);
+
+	// don't do anything until timer elapses
+	if (this->counter <= timeToNextSpawn) return;
+	
+	this->spawn();
+	this->counter = 0.0f;
 }
 
 void AsteroidManager::spawn() {
-	if (getObjectCounts("asteroid") >= ASTEROIDS_MAX) {
+	if (getObjectCounts(ASTEROID_ID) >= ASTEROID_MAX) {
 		printf("Max number of asteroids reached, can't spawn more\n");
 		return;
 	}
@@ -31,7 +40,7 @@ void AsteroidManager::spawn() {
 
 	auto normDist = std::uniform_real_distribution<float>(-1.0f, 1.0f);
 
-	auto sizeDist = std::uniform_real_distribution<float>(0.1f, 0.3f);
+	auto sizeDist = std::uniform_real_distribution<float>(0.15f, 0.3f);
 	auto speedDist = std::uniform_real_distribution<float>(0.5f, 2.0f);
 	
 	// Randomise orientation
@@ -80,5 +89,5 @@ void AsteroidManager::spawn() {
 		angularVelocity
 	);
 	
-	addObject("asteroid", asteroid);
+	addObject(ASTEROID_ID, asteroid);
 }

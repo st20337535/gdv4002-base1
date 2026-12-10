@@ -28,8 +28,8 @@ int main(void) {
 
 	// Initialise singletons
 
-	AsteroidManager::instance = new AsteroidManager();
 	CullingManager::instance = new CullingManager();
+	AsteroidManager::instance = new AsteroidManager();
 	
 	//
 	// Setup game scene objects here
@@ -48,11 +48,6 @@ int main(void) {
 	);
 
 	addObject("player", mainPlayer);
-
-	// Create asteroid
-
-	for (int i = 0; i < 5; i++)
-		AsteroidManager::instance->spawn();
 	
 	//
 	// Set callback functions
@@ -73,6 +68,7 @@ int main(void) {
 
 void handleUpdate(GLFWwindow* window, double tDelta) {
 	CullingManager::instance->process();
+	AsteroidManager::instance->update(tDelta);
 }
 
 void handleKeyboard(GLFWwindow* window, int key, int scancode, int action, int mods) {

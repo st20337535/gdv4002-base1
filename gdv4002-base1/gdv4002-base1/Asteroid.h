@@ -2,6 +2,11 @@
 
 #include "ScreenObject.h"
 
+// Constants
+
+static const char ASTEROID_ID[] = "asteroid";
+static const int ASTEROID_MAX = 50;
+
 // Asteroid definition
 
 class Asteroid : public ScreenObject {

@@ -39,7 +39,7 @@ Bullet::Bullet(
 }
 
 void Bullet::onUpdate(double tDelta) {
-	GameObjectCollection asteroids = getObjectCollection("asteroid");
+	GameObjectCollection asteroids = getObjectCollection(ASTEROID_ID);
 	for (int i = 0; i < asteroids.objectCount; i++) {
 		Asteroid* asteroid = (Asteroid*)asteroids.objectArray[i];
 		if (asteroid == nullptr) continue;
